@@ -1,0 +1,404 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --savanna:   #C8873A;
+  --dusk:      #2B1F14;
+  --sky:       #E8DDD0;
+  --leaf:      #3D5A3E;
+  --sand:      #F5EDE0;
+  --ink:       #1A1410;
+  --mist:      #7C6E62;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 28px;
+  background: rgba(43,31,20,.85);
+  backdrop-filter: blur(12px);
+}
+
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; letter-spacing: 3px;
+  color: var(--savanna); text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex; gap: 28px; list-style: none;
+}
+
+.nav-links a {
+  font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--sky); text-decoration: none; opacity: .75;
+  transition: opacity .2s;
+}
+.nav-links a:hover { opacity: 1; }
+
+/* ─── HERO ────────────────────────────────── */
+.hero {
+  position: relative; height: 100vh; min-height: 600px;
+  display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 64px 32px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, rgba(43,31,20,.95) 0%, rgba(43,31,20,.35) 55%, rgba(43,31,20,.1) 100%),
+    url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1200&q=80') center/cover no-repeat;
+}
+
+/* Silhouette band */
+.hero-bg::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 220px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220'%3E%3Cpath fill='%232B1F14' d='M0,180 Q80,100 160,150 Q240,200 320,120 Q400,40 480,110 Q560,180 640,140 Q720,100 800,160 Q880,220 960,130 Q1040,40 1120,90 Q1160,115 1200,80 L1200,220 L0,220 Z'/%3E%3C/svg%3E") bottom/cover no-repeat;
+}
+
+.hero-eyebrow {
+  position: relative; z-index: 2;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--savanna); margin-bottom: 16px;
+}
+
+.hero-title {
+  position: relative; z-index: 2;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 8vw, 80px);
+  line-height: 1.05; color: var(--sky);
+  max-width: 700px;
+}
+
+.hero-title em {
+  font-style: italic; color: var(--savanna);
+}
+
+.hero-sub {
+  position: relative; z-index: 2;
+  margin-top: 20px;
+  font-size: 15px; font-weight: 300;
+  color: rgba(232,221,208,.65); max-width: 460px;
+  line-height: 1.7;
+}
+
+.hero-cta {
+  position: relative; z-index: 2;
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 36px;
+  background: var(--savanna); color: var(--ink);
+  padding: 14px 28px; border: none; cursor: pointer;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  text-decoration: none;
+  transition: background .2s, transform .15s;
+}
+.hero-cta:hover { background: #d9963f; transform: translateY(-2px); }
+.hero-cta .arrow { font-size: 16px; }
+
+/* ─── RANGER STRIP ────────────────────────── */
+.ranger-strip {
+  background: var(--leaf);
+  padding: 20px 32px;
+  display: flex; align-items: center; gap: 20px;
+}
+
+.ranger-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 2px solid var(--savanna);
+  object-fit: cover;
+  background: var(--savanna);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+
+.ranger-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.ranger-info { flex: 1; }
+
+.ranger-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(232,221,208,.6);
+}
+
+.ranger-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; color: var(--sky);
+}
+
+.ranger-date {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--savanna); letter-spacing: 1px;
+}
+
+/* ─── CONTENT ─────────────────────────────── */
+.content-wrap {
+  max-width: 720px; margin: 0 auto;
+  padding: 64px 28px;
+}
+
+.section-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--savanna); margin-bottom: 18px;
+}
+
+.post-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.2; color: var(--dusk);
+  margin-bottom: 28px;
+}
+
+.animal-icons { display: inline-flex; gap: 8px; margin-left: 10px; vertical-align: middle; }
+.animal-icons img { width: 1.1em; height: 1.1em; object-fit: cover; display: block; border-radius: 6px; }
+
+.drop-cap::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5em; line-height: .75;
+  float: left; margin: 6px 12px 0 0;
+  color: var(--savanna);
+}
+
+.post-body {
+  font-size: 17px; line-height: 1.85;
+  color: #3d342c; font-weight: 300;
+}
+
+.post-body p + p { margin-top: 24px; }
+
+.pull-quote {
+  margin: 48px 0;
+  border-left: 3px solid var(--savanna);
+  padding-left: 28px;
+}
+
+.pull-quote blockquote {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-style: italic;
+  line-height: 1.5; color: var(--dusk);
+}
+
+.pull-quote cite {
+  display: block; margin-top: 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--savanna);
+  font-style: normal;
+}
+
+/* ─── DESTINATION CARDS ───────────────────── */
+.destinations {
+  background: var(--dusk);
+  padding: 72px 28px;
+}
+
+.destinations-header {
+  text-align: center; margin-bottom: 48px;
+}
+
+.destinations-header .section-tag { color: var(--savanna); }
+
+.destinations-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 42px);
+  color: var(--sky);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px; max-width: 900px; margin: 0 auto;
+}
+
+.card {
+  position: relative; overflow: hidden;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+}
+
+.card-bg {
+  position: absolute; inset: 0;
+  background: var(--leaf);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px;
+  transition: transform .4s ease;
+}
+.card:hover .card-bg { transform: scale(1.06); }
+
+.card-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-bg a { display: block; width: 100%; height: 100%; }
+.card-bg a img { display: block; width: 100%; height: 100%; }
+
+/* Prevent the overlay from intercepting clicks so image links work */
+.card-overlay { pointer-events: none; z-index: 1; }
+/* Ensure image sits below content but above base */
+.card-bg { z-index: 0; }
+.card-content { z-index: 2; }
+
+.card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(43,31,20,.95) 0%, transparent 60%);
+}
+
+.card-content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 24px 20px;
+}
+
+.card-region {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--savanna); margin-bottom: 6px;
+}
+
+.card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; color: var(--sky);
+}
+
+.card-tag {
+  display: inline-block; margin-top: 10px;
+  background: rgba(200,135,58,.2);
+  border: 1px solid var(--savanna);
+  padding: 4px 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--savanna);
+}
+
+/* ─── EXPERIENCE STRIP ────────────────────── */
+.xp-strip {
+  display: flex; flex-wrap: wrap;
+  border-top: 1px solid rgba(200,135,58,.2);
+  border-bottom: 1px solid rgba(200,135,58,.2);
+}
+
+.xp-item {
+  flex: 1; min-width: 140px;
+  padding: 32px 24px;
+  border-right: 1px solid rgba(200,135,58,.2);
+  text-align: center;
+}
+.xp-item:last-child { border-right: none; }
+
+.xp-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px; color: var(--savanna); display: block;
+}
+
+.xp-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(232,221,208,.5); margin-top: 4px;
+}
+
+/* ─── CTA SECTION ─────────────────────────── */
+.join-section {
+  padding: 80px 28px;
+  text-align: center;
+  background: var(--sand);
+}
+
+.join-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 48px);
+  color: var(--dusk); margin-bottom: 16px;
+}
+
+.join-section h2 em { color: var(--savanna); font-style: italic; }
+
+.join-section p {
+  font-size: 16px; color: var(--mist);
+  max-width: 420px; margin: 0 auto 36px;
+  line-height: 1.7;
+}
+
+.btn-join {
+  display: inline-block;
+  background: transparent;
+  border: 2px solid var(--dusk);
+  color: var(--dusk);
+  padding: 14px 36px;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.btn-join:hover { background: var(--dusk); color: var(--sky); }
+
+/* Make join buttons align icon + label */
+.btn-join { display: inline-flex; align-items: center; gap: 8px; }
+
+.blogger-badge {
+  display: inline-block;
+  width: 20px; height: 20px; line-height: 20px;
+  border-radius: 4px;
+  background: #fb8c00; /* Blogger orange */
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  text-align: center;
+}
+
+.blogger-label { display: inline-block; }
+
+/* ─── FOOTER ──────────────────────────────── */
+footer {
+  background: var(--dusk);
+  padding: 36px 28px;
+  display: flex; flex-wrap: wrap;
+  justify-content: space-between; align-items: center;
+  gap: 16px;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; color: var(--sky);
+}
+
+.footer-logo span { color: var(--savanna); }
+
+.footer-note {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(232,221,208,.35);
+}
+
+/* ─── SCROLL REVEAL ───────────────────────── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .hero { padding: 48px 20px; }
+  .ranger-strip { flex-direction: column; text-align: center; }
+  .xp-strip { flex-direction: column; }
+  .xp-item { border-right: none; border-bottom: 1px solid rgba(200,135,58,.2); }
+  .xp-item:last-child { border-bottom: none; }
+}
